@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bletari LLaka</title>
+        <meta name="description" content="bletarillaka.com">
+     
+<meta charset="utf-8" />
+</head>
+ <style>
+  body{
+    background-image: url('https://eps.leeds.ac.uk/images/Honey_bees.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+  ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #d04e1bb8;
+  opacity: 0.8;
+}
+
+li {
+  float: right;
+}
+
+li a {
+  display: block;
+  color: rgb(11, 11, 11);
+font-size: x-large;
+ font-style: bold;
+  text-align: center;
+  padding: 20px;
+  text-decoration: none;
+  margin-left: calc(100px);
+}
+
+li a:hover {
+  background-color: #c87400;
+}
+h1{
+  text-align:center;
+  font-size :150px;
+  display: flex;
+  justify-content: center;
+  transform: rotateY(-50deg);
+}
+ #joinForm { display: none; }
+ 
+ .bottom-right-btn{
+  
+    position: fixed;
+    animation:move 2s linear infinite;
+    bottom: 30px;
+    right: 20px;
+    padding: 10px 20px;
+    font-size: 35px;
+    border: none;
+    border-radius: 10%;
+    border-style:hidden;
+    background-color: #ef5518dd;
+  
+ }
+ @keyframes move{
+  0%{left:0;}
+  50%{left: 400px;}
+  100%{left: 0;}
+ }
+ #joinForm{
+  
+  position: fixed;
+  top: 50%;
+  right: 40%;
+  transform: translate(-50%,-50%);
+  background: #ef5518dd;
+  padding: 20px;
+  border: 2px rgb(237, 154, 10);
+  border-radius: 10px;
+  display: none;
+  z-index: 10000;
+  font-size: x-large;
+  font-weight:normal;
+  }
+  
+ </style>
+<body>
+  <ul>
+  
+  
+  <li><a href="#contact">Contact</a></li>
+   <li><a href="#store">Store</a></li>
+  <li><a href="#recipes">Recipes</a></li>
+  <li><a href="#home">About</a></li>
+  <li><a href="#search">Search</a></li>
+</ul>
+
+    <h1 >Bletari Llaka</h1>
+    <button id="Join" type="button" class="bottom-right-btn">Join our Hive <span>&#128029;</span></button>
+
+  <form id="joinForm" action="/action_page.php" >
+    <label for="fname">First name:</label><br>
+    <input type="text" id="fname" name="fname"><br>
+    <label for="lname">Last name:</label><br>
+    <input type="text" id="lname" name="lname"><br><br>
+    <input type="submit" value="Join ">
+  </form>
+
+  <script>
+   const btn = document.getElementById('Join');
+    const form = document.getElementById('joinForm');
+   btn.addEventListener('click', () => {
+      if (form.style.display === 'none' || getComputedStyle(form).display === 'none') {
+        form.style.display = 'block';
+        btn.textContent = 'Try again'; 
+      } else {
+        form.style.display = 'none';
+        btn.textContent = 'Join our Hive';
+      }
+    }); 
+  </script>
+</body>
+</html>
